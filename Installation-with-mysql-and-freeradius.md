@@ -58,7 +58,11 @@ $configValues['CONFIG_DB_NAME'] = 'radius';
 
 ### Configure FreeRadius
 
-`sudo nano /etc/freeradius/3.0/mods-available/sql`
+`cd /etc/freeradius/3.0/mods-enabled`
+    
+`ln -s ../mods-available/sql sql`
+    
+`sudo nano sql`
 
 Edit the following
 
@@ -75,7 +79,6 @@ driver = "rlm_sql_mysql"
  radius_db = "radius"
 ```
 
-`cp /etc/freeradius/3.0/mods-available/sql /etc/freeradius/3.0/mods-enabled/sql`
 
 `sudo nano /etc/freeradius/3.0/sites-enabled/default`
 	remove # and - on sql only
